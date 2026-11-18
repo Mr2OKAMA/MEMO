@@ -1,0 +1,46 @@
+name: Build folder_to_csv.exe
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "folder_to_csv.py"
+      - ".github/workflows/build-folder-to-csv-exe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build executable
+        run: pyinstaller --onefile --noconsole --name folder_to_csv folder_to_csv.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: folder_to_csv-windows-exe
+          path: dist/folder_to_csv.exe
+
+      - name: Create/Update release with exe
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: folder-to-csv-exe
+          name: folder_to_csv.exe (Windows実行ファイル)
+          body: |
+            フォルダ内（サブフォルダ含む）の全ファイル情報をCSVに出力するツールのWindows実行ファイルです。
+            Pythonのインストールは不要です。ダウンロードしてダブルクリックで実行してください。
+          files: dist/folder_to_csv.exe
