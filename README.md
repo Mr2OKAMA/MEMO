@@ -28,7 +28,36 @@
    - `make_pdf.py`
    - `classify.py`の集計結果を基に、要約・現状分析・課題・分類結果・期待効果・写真動画の保管ルール案・実施計画・確認事項などをまとめたPDF報告書（`フォルダ整理前_現状確認報告書.pdf`）をreportlabで生成する。
 
-## 使い方
+## Webブラウザ版（推奨）
+
+`web/` 以下に、Pythonを使わずブラウザだけで「フォルダ選択→集計レポート→自動分類→報告書プレビュー/PDF保存」まで
+完結するクライアントサイドWebアプリを用意しています。
+
+- **ファイルは一切サーバーに送信されません。** フォルダ選択・集計・分類・PDF化はすべてブラウザ内（JavaScript）で行われ、
+  外部通信は発生しません。社内の個人情報・内部情報を扱う用途でも安心して使えます。
+- GitHub Pagesで無料公開できます（`main`ブランチの`web/**`を更新すると `.github/workflows/deploy-pages.yml` が
+  自動でデプロイします。リポジトリの Settings → Pages → Source を「GitHub Actions」にしておいてください）。
+- 対応ブラウザ：Chrome / Edge などのChromiumベースのブラウザ（フォルダ選択に `webkitdirectory` を使用）。
+
+### 使い方
+
+1. 公開されたページを開き、「① フォルダを選択」からフォルダを選ぶ（必要ならCSVをダウンロード）
+2. 自動で「② 集計レポート」が表示される（拡張子別・種類別・フォルダ階層別などの集計）
+3. 「③ 分類ルールを読み込む」で、自組織用の分類ルールJSON（`classify_rules.md` を参考に作成、
+   または `web/rules/example-rules.json` を雛形に編集）を貼り付け／アップロード
+4. 「④ 自動分類を実行」で5区分（A1/A2/A3/B/C）に振り分け、区分ごとの詳細txtをダウンロード
+5. 「⑤ 報告書プレビュー・PDF保存」でブラウザの印刷機能からPDF保存
+
+ローカルで試す場合は、`web/index.html` を直接ブラウザで開くか、`python -m http.server` などで配信してください
+（`fetch` を使うため `file://` では一部動作しないブラウザがあります）。
+
+### 分類ルールJSONのスキーマ
+
+`web/rules/example-rules.json` を参照してください。`base`（対象ルートフォルダ）、`photoExtensions`、
+`systemExtensions`、`personalKeywords`、`deletePathKeywords`、`folderRules`（振分先と判定キーワードの配列）、
+`seriesKeywords`、`unmatchedTarget`、`preferredPathHint`（重複時に優先して残すパスの目印）を持ちます。
+
+## Pythonスクリプト版（従来）
 
 一連の流れは「①フォルダをCSV化 → ②CSVから集計レポートを作成 → ③キーワードで自動分類 → ④PDF報告書を生成」です。
 
