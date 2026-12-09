@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>フォルダ整理ツール（ブラウザ版）</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header>
+  <h1>フォルダ整理ツール（ブラウザ版）</h1>
+  <p class="lead">
+    フォルダ選択 → 集計レポート作成 → 分類 → 報告書プレビューまでをブラウザ内だけで行います。
+    ファイルの中身や一覧は一切サーバーに送信されません（すべてこの端末内の処理です）。
+  </p>
+</header>
+
+<main>
+  <section id="step-scan">
+    <h2>① フォルダを選択</h2>
+    <p>
+      対象フォルダを選択してください（Chrome / Edge 等のChromiumベースのブラウザに対応）。
+      サブフォルダも含めて、ファイル名・拡張子・サイズ・更新日時のみを読み取ります。
+    </p>
+    <input type="file" id="folderInput" webkitdirectory multiple />
+    <p id="scanStatus" class="status"></p>
+    <button id="downloadCsvBtn" disabled>CSVをダウンロード</button>
+  </section>
+
+  <section id="step-report">
+    <h2>② 集計レポート</h2>
+    <div id="reportSummary" class="status"></div>
+    <div id="reportTables"></div>
+    <button id="downloadReportBtn" disabled>レポートをテキストでダウンロード</button>
+  </section>
+
+  <section id="step-rules">
+    <h2>③ 分類ルールを読み込む</h2>
+    <p>
+      分類ルールは組織ごとに異なるため、JSON形式で自分で用意してください。
+      <code>classify_rules.md</code> の内容を参考にスキーマに沿って作成できます。
+      下のテキストエリアに直接貼り付けるか、ファイルをアップロードしてください。
+    </p>
+    <div class="row">
+      <button id="loadExampleRulesBtn">サンプルルールを読み込む</button>
+      <input type="file" id="rulesFileInput" accept="application/json" />
+    </div>
+    <textarea id="rulesTextarea" rows="12" spellcheck="false"></textarea>
+    <p id="rulesStatus" class="status"></p>
+  </section>
+
+  <section id="step-classify">
+    <h2>④ 自動分類を実行</h2>
+    <button id="runClassifyBtn" disabled>分類を実行</button>
+    <div id="classifySummary" class="status"></div>
+    <div id="classifyDownloads" class="row"></div>
+  </section>
+
+  <section id="step-pdf">
+    <h2>⑤ 報告書プレビュー・PDF保存</h2>
+    <p>
+      ブラウザの印刷機能（「PDFに保存」）を使ってPDF化します。外部ライブラリやサーバーは使用しません。
+    </p>
+    <button id="openPreviewBtn" disabled>報告書プレビューを開いて印刷/PDF保存</button>
+  </section>
+</main>
+
+<div id="printArea" class="print-only"></div>
+
+<footer>
+  <p>
+    ソースコード：<a href="https://github.com/Mr2OKAMA/MEMO" target="_blank" rel="noopener">Mr2OKAMA/MEMO</a>
+  </p>
+</footer>
+
+<script src="js/fileScan.js"></script>
+<script src="js/report.js"></script>
+<script src="js/classify.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

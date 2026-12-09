@@ -1,0 +1,19 @@
+{
+  "_comment": "これはサンプルの分類ルールです。実際の運用では、自組織の classify_rules.md の内容を参考にこのファイルを書き換えて読み込んでください。",
+  "base": "",
+  "photoExtensions": ["jpg", "jpeg", "png", "heic", "mov", "avi", "mp4", "wav", "bmp", "gif"],
+  "systemExtensions": ["dll", "exe", "ini", "lnk", "tmp", "bak", "db", "sys", "msi"],
+  "personalKeywords": ["人事考課", "年休管理簿"],
+  "deletePathKeywords": ["!処分データ用"],
+  "folderRules": [
+    { "target": "99_一時保管・保管庫/03_旧版・廃止文書", "keywords": ["旧版", "廃止"] },
+    { "target": "14_様式・ひな形", "keywords": ["様式", "ひな形", "雛形", "テンプレ"] },
+    { "target": "01_契約・要求事項", "keywords": ["契約書", "見積"] },
+    { "target": "02_計画・実績・報告", "keywords": ["月報", "年報", "報告書"] },
+    { "target": "04_保全・設備管理", "keywords": ["点検", "設備", "修繕"] },
+    { "target": "12_総務・庶務・資産", "keywords": ["備品", "車両", "事務所"] }
+  ],
+  "seriesKeywords": ["日報", "日誌", "月報", "点検", "記録", "報告"],
+  "unmatchedTarget": "99_一時保管・保管庫/01_受入未整理",
+  "preferredPathHint": ""
+}

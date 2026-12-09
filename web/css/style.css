@@ -1,0 +1,128 @@
+:root {
+  --navy: #1f3a5f;
+  --light: #eef2f7;
+  --text: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  color: var(--text);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 20px 60px;
+  line-height: 1.6;
+}
+
+header h1 {
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.lead {
+  color: #444;
+}
+
+section {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+section h2 {
+  color: var(--navy);
+  margin-top: 0;
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+
+button {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.status {
+  color: #333;
+  font-size: 0.9rem;
+}
+
+textarea {
+  width: 100%;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 16px;
+  font-size: 0.85rem;
+}
+
+table caption {
+  text-align: left;
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+}
+
+th {
+  background: var(--navy);
+  color: #fff;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--light);
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  header,
+  main,
+  footer {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
