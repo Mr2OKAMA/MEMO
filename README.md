@@ -57,6 +57,22 @@
 `systemExtensions`、`personalKeywords`、`deletePathKeywords`、`folderRules`（振分先と判定キーワードの配列）、
 `seriesKeywords`、`unmatchedTarget`、`preferredPathHint`（重複時に優先して残すパスの目印）を持ちます。
 
+`classify_rules.md` の各セクションは、このJSONのキーに1対1で対応しています。変換例として、
+`classify_rules.md`（木曽川右岸管理事務所版）をそのままJSON化したものを `web/rules/kisogawa-migigan-rules.json`
+に置いています。自組織用のルールを作る際の参考にしてください。
+
+| classify_rules.md のセクション | JSONのキー |
+|---|---|
+| 対象ルートフォルダ (`BASE`) | `base` |
+| 写真・動画の拡張子 | `photoExtensions` |
+| システム・アプリ関連ファイル | `systemExtensions` |
+| 個人情報・個人管理対象キーワード | `personalKeywords` |
+| 削除推奨パス | `deletePathKeywords` |
+| フォルダ振分ルール（表、上から順に先勝ち） | `folderRules`（`{target, keywords}` の配列。表の順序どおりに並べる） |
+| シリーズ管理判定キーワード | `seriesKeywords` |
+| どれにも一致しない場合の振分先 | `unmatchedTarget` |
+| 重複時に優先して残すパスの目印 | `preferredPathHint` |
+
 ## Pythonスクリプト版（従来）
 
 一連の流れは「①フォルダをCSV化 → ②CSVから集計レポートを作成 → ③キーワードで自動分類 → ④PDF報告書を生成」です。
